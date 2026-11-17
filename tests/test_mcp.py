@@ -552,8 +552,9 @@ def test_an_unknown_place_asks_for_another(host, monkeypatch):
 
 
 def test_a_closing_time_over_a_day_away_is_refused(host, world):
+    two_days = (datetime.now() + timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%S")
     message = failing(
-        host, "start_lunch", closes_at="2026-11-18T12:00:00", delivery_place="Infopark"
+        host, "start_lunch", closes_at=two_days, delivery_place="Infopark"
     )
 
     assert "24 hours" in message

@@ -269,7 +269,11 @@ the tools.
 
 Settings. **API**: `API_PUBLIC_URL` (its own public address, the sign-in "issuer";
 default: from the request), `APP_URL` (the web app, where the consent page lives),
-`OAUTH_ACCESS_TOKEN_SECONDS` (3600), `OAUTH_REFRESH_TOKEN_DAYS` (30). **MCP server**:
+`OAUTH_ACCESS_TOKEN_SECONDS` (3600), `OAUTH_REFRESH_TOKEN_DAYS` (30). **Connecting a host's Swiggy account**
+(`apps/oauth/swiggy.py`, callback `/api/swiggy/callback`; off until all are set): `SWIGGY_OAUTH_AUTHORIZE_URL`,
+`SWIGGY_OAUTH_TOKEN_URL`, `SWIGGY_OAUTH_CLIENT_ID`, `SWIGGY_TOKEN_KEY` (a Fernet key that encrypts the stored
+tokens), and optionally `SWIGGY_OAUTH_CLIENT_SECRET`, `SWIGGY_OAUTH_SCOPE`, `SWIGGY_OAUTH_REVOKE_URL`,
+`SWIGGY_OAUTH_REDIRECT_URI`. **MCP server**:
 `LUNCHCLUB_API_URL`, `LUNCHCLUB_WEB_URL`, `MCP_PUBLIC_URL` (its own public address; set it
 when behind a proxy), `MCP_AUTH_ISSUER` (default: the API), `MCP_ALLOWED_HOSTS`,
 `LUNCHCLUB_TZ` (default Asia/Kolkata, for times like "12:30").

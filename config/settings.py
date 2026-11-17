@@ -224,6 +224,21 @@ SWIGGY_BOT_AUTO_OPTIONS = env_bool("SWIGGY_BOT_AUTO_OPTIONS")
 SWIGGY_TIMEOUT_SECONDS = float(env("SWIGGY_TIMEOUT_SECONDS", "20"))
 SWIGGY_CACHE_SECONDS = int(env("SWIGGY_CACHE_SECONDS", "600"))
 
+# --- Swiggy OAuth (a host connecting their own Swiggy account) ------------------------
+# All come from Swiggy when Builders Club access is granted. Without them the Connect
+# button says it isn't switched on yet. SWIGGY_TOKEN_KEY encrypts the stored tokens:
+# make one with Fernet.generate_key() from the cryptography package.
+SWIGGY_OAUTH_AUTHORIZE_URL = env("SWIGGY_OAUTH_AUTHORIZE_URL", "")
+SWIGGY_OAUTH_TOKEN_URL = env("SWIGGY_OAUTH_TOKEN_URL", "")
+SWIGGY_OAUTH_REVOKE_URL = env("SWIGGY_OAUTH_REVOKE_URL", "")
+SWIGGY_OAUTH_CLIENT_ID = env("SWIGGY_OAUTH_CLIENT_ID", "")
+# No secret for a public client:
+SWIGGY_OAUTH_CLIENT_SECRET = env("SWIGGY_OAUTH_CLIENT_SECRET", "")
+SWIGGY_OAUTH_SCOPE = env("SWIGGY_OAUTH_SCOPE", "")
+# Where Swiggy sends the host back; defaults to APP_URL + /api/swiggy/callback.
+SWIGGY_OAUTH_REDIRECT_URI = env("SWIGGY_OAUTH_REDIRECT_URI", "")
+SWIGGY_TOKEN_KEY = env("SWIGGY_TOKEN_KEY", "")
+
 # --- Email -------------------------------------------------------------------
 EMAIL_BACKEND = env("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "lunch@localhost")

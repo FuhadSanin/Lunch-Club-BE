@@ -31,7 +31,12 @@ def delete_account(user: User) -> str:
     """Erase the person. Returns their Firebase uid, so the sign-in can go too."""
     from apps.lunches.models import LocalMenu, OrderItem, OrderSession, SessionMember
     from apps.lunches.services import RUNNING, leave
-    from apps.oauth.models import OAuthRefreshToken, OAuthRequest
+    from apps.oauth.models import (
+        OAuthRefreshToken,
+        OAuthRequest,
+        SwiggyAuthRequest,
+        SwiggyConnection,
+    )
 
     with transaction.atomic():
         if OrderSession.objects.filter(host=user, status__in=RUNNING).exists():
@@ -61,6 +66,8 @@ def delete_account(user: User) -> str:
         ApiToken.objects.filter(user=user).delete()
         OAuthRefreshToken.objects.filter(user=user).delete()
         OAuthRequest.objects.filter(user=user).delete()
+        SwiggyConnection.objects.filter(user=user).delete()
+        SwiggyAuthRequest.objects.filter(user=user).delete()
         DeviceToken.objects.filter(user=user).delete()
         Notification.objects.filter(user=user).delete()
         UserRole.objects.filter(user=user).delete()

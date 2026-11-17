@@ -1,6 +1,6 @@
 from django.urls import path
 
-from apps.oauth import views
+from apps.oauth import swiggy_views, views
 
 # At the site root: /.well-known/... and /oauth/... (config/urls.py)
 root = [
@@ -16,4 +16,7 @@ api = [
     path("oauth/requests/<uuid:request_id>", views.RequestView.as_view()),
     path("oauth/requests/<uuid:request_id>/approve", views.ApproveView.as_view()),
     path("oauth/requests/<uuid:request_id>/deny", views.DenyView.as_view()),
+    # A host connecting their own Swiggy account (swiggy.py)
+    path("swiggy/connection", swiggy_views.SwiggyConnectionView.as_view()),
+    path("swiggy/callback", swiggy_views.SwiggyCallbackView.as_view()),
 ]
