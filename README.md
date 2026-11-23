@@ -287,9 +287,11 @@ and Google Cloud).
 - **Rate limits** (`apps/core/throttling.py`): 600 requests a minute per signed-in person,
   and tighter ones for place search (60), restaurant browsing (60), joining by link (20).
   Change them with `THROTTLE_USER`, `THROTTLE_CATALOG`,
-  `THROTTLE_PLACES`, `THROTTLE_JOIN`. With several server instances
-  (Vercel) set `THROTTLE_CACHE=database` so they share one count; if that table is ever
-  missing the limit is skipped rather than breaking requests.
+  `THROTTLE_PLACES`, `THROTTLE_JOIN`. By default the counts are kept in each
+  server's memory (no database trips). `THROTTLE_CACHE=database` makes several instances share one
+  count, but it costs about ten extra database round trips on every request, which is seconds when the
+  database is far from the function. Use it only when the database is in the same region as the
+  functions; if its table is ever missing the limit is skipped rather than breaking requests.
 - **The host can close the share link** to new people (`PUT /api/lunches/<id>/joining`),
   and the link stops letting new people in at the cutoff or once picks lock.
 - **Notification devices** are capped at 10 per person (the least recently seen go first).
